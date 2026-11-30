@@ -484,3 +484,9 @@ nav .brand span,.name span{color:var(--gold-text)}
 :root[data-theme="dark"] .story-cover h1,:root[data-theme="dark"] .story-cover .story-project-name{color:#f4f4f4}
 :root[data-theme="dark"] .story-cover .story-lead,:root[data-theme="dark"] .story-cover .story-scope,:root[data-theme="dark"] .story-cover .story-kicker{color:#c7c7c7}
 :root[data-theme="dark"] .story-cover .chip{background:#383838;color:#ededed}
+
+/* Diagram colors follow the surface in both themes. */
+.story-diagram{background:var(--accent-soft);color:var(--text);border:1px solid var(--line)}
+.story-diagram p{color:var(--muted)}
+.story-flow span.step-card{background:var(--surface);color:var(--text);border:1px solid var(--line)}
+.story-flow .arrow{color:var(--muted)}
