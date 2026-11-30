@@ -23,7 +23,7 @@
   if(menu){const expanded=menu.getAttribute('aria-expanded')==='true';menu.setAttribute('aria-label',vi?(expanded?'Đóng menu':'Mở menu'):(expanded?'Close menu':'Open menu'));}
   if(theme){theme.setAttribute('aria-pressed',String(dark));theme.setAttribute('title',vi?(dark?'Đổi sang giao diện sáng':'Đổi sang giao diện tối'):(dark?'Switch to light mode':'Switch to dark mode'));}
   const brand=document.querySelector('.brand');if(brand)brand.setAttribute('aria-label',vi?'Trang chủ':'Home');
-  const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=dark?'#1b1926':'#f7f6f2';
+  const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=dark?'#1d1d1b':'#f8f7f2';
  }
  function refresh(){
   scheduled=false;
