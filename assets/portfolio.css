@@ -308,14 +308,13 @@ h2,html[lang=vi] h2{font-size:clamp(2.2rem,5.7vw,5.25rem);line-height:1.12}
 .ball-pointer-layer{position:fixed;top:0;left:0;width:28px;height:28px;z-index:2147483647;pointer-events:none;visibility:hidden;contain:layout paint;will-change:transform}
 .ball-pointer-layer>span{display:block;width:100%;height:100%;background:url("volleyball.svg?v=17") center/contain no-repeat;transform-origin:center;animation:volleyball-spin 2s linear infinite}
 @media(hover:hover) and (pointer:fine){
- html.ball-pointer-active,html.ball-pointer-active body{cursor:none}
+ html.ball-pointer-active,html.ball-pointer-active *,html.ball-pointer-active *::before,html.ball-pointer-active *::after{cursor:none!important}
  html.ball-pointer-active .ball-pointer-layer{visibility:visible}
- html.ball-pointer-active a,html.ball-pointer-active button,html.ball-pointer-active summary,html.ball-pointer-active [role="button"],html.ball-pointer-active label[for]{cursor:pointer}
 }
-html[data-ball-motion="pause"] .hero-ball-spin,html[data-ball-motion="pause"] .ball-pointer-layer>span{animation-play-state:paused}
+html[data-ball-motion="pause"] .hero-ball-spin{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){
  html[data-ball-motion="play"] .hero-ball-spin{animation:volleyball-spin 3s linear infinite!important}
- html[data-ball-motion="play"] .ball-pointer-layer>span{animation:volleyball-spin 2s linear infinite!important}
+ 
 }
 @media(forced-colors:active){.ball-pointer-layer{display:none!important}html.ball-pointer-active,html.ball-pointer-active body{cursor:auto!important}}
 @media(max-width:680px){.project-mark{width:42px;height:42px;flex-basis:42px}.project-mark svg{width:24px;height:24px}.project-title-row{gap:10px}.hero-footer-tools{gap:10px}.art-sun.volleyball-art{width:30%}}
@@ -490,3 +489,8 @@ nav .brand span,.name span{color:var(--gold-text)}
 .story-diagram p{color:var(--muted)}
 .story-flow span.step-card{background:var(--surface);color:var(--text);border:1px solid var(--line)}
 .story-flow .arrow{color:var(--muted)}
+
+/* V18: a single continuous volleyball cursor throughout the desktop document.
+   The hero motion toggle does not stop the cursor. OS accessibility preferences still apply. */
+@media(prefers-reduced-motion:reduce){.ball-pointer-layer>span{animation:none!important}}
+@media(forced-colors:active){html.ball-pointer-active,html.ball-pointer-active *,html.ball-pointer-active *::before,html.ball-pointer-active *::after{cursor:revert!important}.ball-pointer-layer{display:none!important}}
