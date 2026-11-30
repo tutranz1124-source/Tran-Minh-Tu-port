@@ -23,7 +23,7 @@
   if(menu){const expanded=menu.getAttribute('aria-expanded')==='true';menu.setAttribute('aria-label',vi?(expanded?'Đóng menu':'Mở menu'):(expanded?'Close menu':'Open menu'));}
   if(theme){theme.setAttribute('aria-pressed',String(dark));theme.setAttribute('title',vi?(dark?'Đổi sang giao diện sáng':'Đổi sang giao diện tối'):(dark?'Switch to light mode':'Switch to dark mode'));}
   const brand=document.querySelector('.brand');if(brand)brand.setAttribute('aria-label',vi?'Trang chủ':'Home');
-  const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=dark?'#1d1d1b':'#f8f7f2';
+  const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=dark?'#242522':'#faf9f5';
  }
  function refresh(){
   scheduled=false;
@@ -88,7 +88,7 @@
   if(toggle){
    const vi=root.lang==='vi',playing=state==='play';
    toggle.querySelector('.ball-motion-symbol').textContent=playing?'Ⅱ':'▶';
-   toggle.querySelector('.ball-motion-label').textContent=vi?(playing?'Dừng bóng':'Xoay bóng'):(playing?'Pause ball':'Spin ball');
+   toggle.querySelector('.ball-motion-label').textContent=vi?(playing?'Dừng xoay':'Xoay bóng'):(playing?'Pause ball':'Spin ball');
    toggle.hidden=false;
   }
  }
