@@ -494,3 +494,82 @@ nav .brand span,.name span{color:var(--gold-text)}
    The hero motion toggle does not stop the cursor. OS accessibility preferences still apply. */
 @media(prefers-reduced-motion:reduce){.ball-pointer-layer>span{animation:none!important}}
 @media(forced-colors:active){html.ball-pointer-active,html.ball-pointer-active *,html.ball-pointer-active *::before,html.ball-pointer-active *::after{cursor:revert!important}.ball-pointer-layer{display:none!important}}
+
+/* V19 — balanced editorial palette.
+   The site's neutral foundations stay black and white; gold is the identity accent.
+   Individual projects use their own color tokens on localized surfaces. */
+:root{
+ --gold:#c39a43;--gold-text:#87621b;--gold-highlight:#e5c36e91;
+ --gold-solid:#dfbc68;--gold-on:#292318;--gold-soft:#f5e9cb;--gold-line:#ddc48a;
+}
+:root[data-theme="dark"]{
+ --gold:#e0bb65;--gold-text:#efce80;--gold-highlight:#e0bb6570;
+ --gold-solid:#e0bb65;--gold-on:#282116;--gold-soft:#3b3222;--gold-line:#66512e;
+}
+.hero-copy .actions .btn.primary,.cv-actions .btn.primary{
+ background:var(--gold-solid);color:var(--gold-on);border-color:var(--gold-solid);
+}
+.hero-copy .actions .btn.primary:hover,.cv-actions .btn.primary:hover{box-shadow:0 4px 16px #ad843324}
+.cv-hero-link{border-color:var(--gold-line)}
+.navlinks a[aria-current="location"]{background:var(--gold-soft);color:var(--gold-text)}
+.hero-highlight{background:linear-gradient(transparent 81%,var(--gold-highlight) 81%,var(--gold-highlight) 95%,transparent 95%)}
+.eyebrow{color:var(--gold-text)}
+.card-back{background:#d8b667;border-color:#c3a05a}
+:root[data-theme="dark"] .card-back{background:#c4a15c;border-color:#ae8b47}
+.art-sticker{border-top:3px solid var(--gold);background:#fffaf0}
+.art-sticker b{color:#75551e}
+.build-note{border-top:3px solid var(--gold)}
+.cv-file-icon{background:var(--gold-soft);color:var(--gold-text)}
+.cv-format{background:var(--gold-soft);color:var(--gold-text)}
+.hero-stage .availability i{background:var(--gold)}
+/* Each project receives a readable color family; the page canvas remains neutral. */
+[data-project="asset"],.story-page[data-story="asset"]{--project-paper:#e4dff3;--project-ink:#514178;--project-edge:#b6a6d9;--project-detail:#8773b6;--project-dark-paper:#302940;--project-dark-ink:#ddd0f8;--project-dark-edge:#625381}
+[data-project="property"],.story-page[data-story="property"]{--project-paper:#f2dfd3;--project-ink:#84482f;--project-edge:#d8a68c;--project-detail:#b77351;--project-dark-paper:#3d2b25;--project-dark-ink:#f2c2a8;--project-dark-edge:#79513e}
+[data-project="integration"],.story-page[data-story="integration"]{--project-paper:#f1dfe7;--project-ink:#813e60;--project-edge:#d8a5bb;--project-detail:#ae6a91;--project-dark-paper:#3e2835;--project-dark-ink:#f4c0d8;--project-dark-edge:#7c4c64}
+[data-project="agency"],.story-page[data-story="agency"]{--project-paper:#dce8f3;--project-ink:#355a7b;--project-edge:#a9c2d9;--project-detail:#6592bc;--project-dark-paper:#253443;--project-dark-ink:#bfdbf6;--project-dark-edge:#48657e}
+[data-project="ferry"],.story-page[data-story="ferry"]{--project-paper:#dceade;--project-ink:#365e48;--project-edge:#a5c7ac;--project-detail:#6c997c;--project-dark-paper:#25382e;--project-dark-ink:#bfe3c7;--project-dark-edge:#496c54}
+:root[data-theme="dark"] [data-project],:root[data-theme="dark"] .story-page[data-story]{
+ --project-paper:var(--project-dark-paper);--project-ink:var(--project-dark-ink);--project-edge:var(--project-dark-edge);
+}
+.project-grid [data-project] .project-visual,.project-grid [data-project] .workflow{
+ background:var(--project-paper);color:var(--project-ink);border:1px solid var(--project-edge);
+}
+.project-grid [data-project] .tag{color:var(--project-ink)}
+.project-grid [data-project] .story-link{background:var(--project-paper);color:var(--project-ink);border-color:transparent}
+.project-grid [data-project] .story-link:hover{border-color:var(--project-edge)}
+.project-grid [data-project] .project-mark:not(.dong-hoa-mark),.story-page[data-story] .project-mark{
+ background:var(--project-paper);color:var(--project-ink);border-color:var(--project-edge)
+}
+.project-grid [data-project="asset"] .step{background:var(--surface);color:var(--text);border:1px solid var(--project-edge)}
+.project-grid [data-project="asset"] .step>span:first-child{color:var(--project-ink)}
+.project-grid [data-project="asset"] .step>span[data-copy]{color:var(--text)}
+.property-outline i{border-color:var(--project-detail);background:repeating-linear-gradient(0deg,transparent 0 12px,#a2694b33 12px 13px)}
+.network b{background:var(--surface);color:var(--project-ink);border:1px solid var(--project-edge)}
+.network i{background:var(--project-detail)}
+.agency-art .agency-window{background:var(--surface);color:var(--project-ink);box-shadow:7px 8px 0 var(--project-edge)}
+.agency-bars i{background:var(--project-detail)}
+.agency-bars i:nth-child(4){background:#c39a43}
+.ticket{background:var(--surface);color:var(--project-ink);box-shadow:8px 10px 0 var(--project-edge)}
+.barcode{background:repeating-linear-gradient(90deg,var(--project-ink) 0 2px,transparent 2px 5px,var(--project-ink) 5px 6px,transparent 6px 11px)}
+/* Case covers use the same identity as their homepage card. */
+.story-page[data-story] .story-cover,:root[data-theme="dark"] .story-page[data-story] .story-cover{
+ background:var(--project-paper);color:var(--project-ink);border-color:var(--project-edge)
+}
+.story-page[data-story] .story-cover h1,.story-page[data-story] .story-cover .story-project-name,
+.story-page[data-story] .story-cover .story-lead,.story-page[data-story] .story-cover .story-scope,
+.story-page[data-story] .story-cover .story-kicker,.story-page[data-story] .story-cover .chip,
+:root[data-theme="dark"] .story-page[data-story] .story-cover h1,
+:root[data-theme="dark"] .story-page[data-story] .story-cover .story-project-name,
+:root[data-theme="dark"] .story-page[data-story] .story-cover .story-lead,
+:root[data-theme="dark"] .story-page[data-story] .story-cover .story-scope,
+:root[data-theme="dark"] .story-page[data-story] .story-cover .story-kicker,
+:root[data-theme="dark"] .story-page[data-story] .story-cover .chip{color:var(--project-ink)}
+.story-page[data-story] .story-cover .chip,:root[data-theme="dark"] .story-page[data-story] .story-cover .chip{
+ background:var(--surface);border:1px solid var(--project-edge)
+}
+.story-page[data-story] .story-number,.story-page[data-story] .story-index a[aria-current="location"]{
+ background:var(--project-paper);color:var(--project-ink)
+}
+.story-page[data-story] .story-diagram{background:var(--project-paper);border-color:var(--project-edge);color:var(--project-ink)}
+.story-page[data-story] .story-diagram p,.story-page[data-story] .story-flow .arrow{color:var(--project-ink)}
+.story-page[data-story] .story-reflection{border-left:3px solid var(--project-edge)}
