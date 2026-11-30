@@ -271,7 +271,8 @@ h2,html[lang=vi] h2{font-size:clamp(2.2rem,5.7vw,5.25rem);line-height:1.12}
 .card-front{background:var(--team-charcoal);color:var(--team-ivory);box-shadow:0 14px 36px #24232130}
 .card-back{background:#c9ab6d}
 .art-card svg{filter:drop-shadow(0 5px 0 #14141255)}
-.art-sun.volleyball-art{background:transparent url("volleyball.svg") center/contain no-repeat;width:40%;right:0;top:0;border-radius:50%;filter:drop-shadow(0 8px 10px #24232119);animation:float 3.8s ease-in-out 1}
+.art-sun.volleyball-art{background:transparent url("volleyball.svg") center/contain no-repeat;width:40%;right:0;top:0;border-radius:50%;filter:drop-shadow(0 8px 10px #24232119);transform-origin:center;animation:volleyball-spin 12s linear infinite}
+@keyframes volleyball-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 .art-sticker{background:#fff9e9;color:#332e25;box-shadow:0 5px 14px #24232123}
 .art-sticker b{color:#775718}
 .band-track b{color:#d9b45e}
