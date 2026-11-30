@@ -18,10 +18,5 @@
  document.getElementById('theme').addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('portfolio-theme',root.dataset.theme)}catch(e){}});
  buttons.forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.language)));
  setLanguage(lang);
- const progress=document.querySelector('.progress');
- let scheduled=false;
- function refresh(){const total=document.documentElement.scrollHeight-innerHeight;progress.style.transform='scaleX('+(total>0?Math.min(1,Math.max(0,scrollY/total)):0)+')';scheduled=false}
- function queue(){if(!scheduled){scheduled=true;requestAnimationFrame(refresh)}}
- addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);queue();
- if('IntersectionObserver' in window){const sections=document.querySelectorAll('.story-chapter,.story-reflection');const anchors=[...document.querySelectorAll('.story-index a')];const observer=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting){anchors.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));}}},{rootMargin:'-15% 0px -65% 0px'});sections.forEach(s=>observer.observe(s));}
+
 })();
