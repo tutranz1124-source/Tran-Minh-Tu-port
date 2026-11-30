@@ -68,7 +68,7 @@
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(queue).catch(()=>{});
  localizeControls();queue();
 })();
-/* Ball motion and decorative project marks. Native pointer remains over controls and text. */
+/* Ball motion and decorative project marks. Continuous decorative pointer on mouse devices. */
 (function(){
  'use strict';
  const root=document.documentElement;
@@ -80,38 +80,42 @@
  try{const saved=localStorage.getItem('portfolio-ball-motion');if(saved==='play'||saved==='pause')preference=saved;}catch(e){}
  const layer=document.createElement('div');layer.className='ball-pointer-layer';layer.setAttribute('aria-hidden','true');layer.innerHTML='<span></span>';
  document.body.appendChild(layer);
- let last=null,frame=0;
- const excluded='a,button,summary,input,textarea,select,label,[role="button"],[contenteditable="true"],iframe,p,h1,h2,h3,h4,li,.intro,.story-limit,.story-lead,.story-scope,.about-text,.hero-intro,.hero-lead,.hero-description,.story-points,.entry,.chip,.tag';
+ let last=null,frame=0,assetReady=false;
+ const asset=new Image();
+ asset.onload=()=>{assetReady=true;queue();};
+ asset.onerror=()=>{assetReady=false;hide();};
+ asset.src=new URL('volleyball.svg?v=17',document.currentScript.src).href;
  function motion(){
   const state=preference||(reduced.matches?'pause':'play');
   if(preference)root.dataset.ballMotion=state;else delete root.dataset.ballMotion;
   if(toggle){
    const vi=root.lang==='vi',playing=state==='play';
    toggle.querySelector('.ball-motion-symbol').textContent=playing?'Ⅱ':'▶';
-   toggle.querySelector('.ball-motion-label').textContent=vi?(playing?'Dừng xoay':'Xoay bóng'):(playing?'Pause ball':'Spin ball');
+   toggle.querySelector('.ball-motion-label').textContent=vi?(playing?'Dừng bóng ở hero':'Xoay bóng ở hero'):(playing?'Pause hero ball':'Spin hero ball');
    toggle.hidden=false;
   }
  }
  function hide(){root.classList.remove('ball-pointer-active');}
  function render(){
   frame=0;
-  if(!last||!fine.matches||forced.matches||document.hidden){hide();return;}
+  if(!assetReady||!last||!fine.matches||forced.matches||document.hidden){hide();return;}
+  if(last.x<0||last.y<0||last.x>=innerWidth||last.y>=innerHeight){hide();return;}
   const target=document.elementFromPoint(last.x,last.y);
-  if(!target||target.closest(excluded)||window.getSelection()?.type==='Range'){hide();return;}
-  const cursor=getComputedStyle(target).cursor;
-  if(cursor!=='auto'&&cursor!=='default'&&cursor!=='none'){hide();return;}
+  if(!target){hide();return;}
   layer.style.transform='translate3d('+(last.x-14)+'px,'+(last.y-14)+'px,0)';
   root.classList.add('ball-pointer-active');
  }
  function queue(){if(!frame)frame=requestAnimationFrame(render);}
- document.addEventListener('pointermove',e=>{
+ function track(e){
   if(e.pointerType!=='mouse'){last=null;hide();return;}
   last={x:e.clientX,y:e.clientY};queue();
- },{passive:true});
+ }
+ for(const type of ['pointermove','pointerover','pointerdown','pointerup']){
+  document.addEventListener(type,track,{passive:true,capture:true});
+ }
  document.addEventListener('pointerout',e=>{if(!e.relatedTarget){last=null;hide();}});
- document.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'){last=null;hide();}},{passive:true});
+ document.addEventListener('pointercancel',()=>{last=null;hide();});
  document.addEventListener('selectionchange',queue);
- document.addEventListener('keydown',()=>{last=null;hide();});
  addEventListener('blur',()=>{last=null;hide();});
  addEventListener('scroll',queue,{passive:true});
  document.addEventListener('visibilitychange',()=>{if(document.hidden){last=null;hide();}else queue();});
