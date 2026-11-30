@@ -24,7 +24,7 @@ section{padding:clamp(65px,10vw,120px) 0;border-bottom:1px solid var(--line)}.ey
 
 
 /* Dedicated bilingual case stories */
-.story-page{--story-accent:var(--accent);--story-paper:var(--accent-soft)}
+.story-page{--story-accent:#5043c5;--story-paper:#eae6ff}
 .story-page[data-story="property"]{--story-accent:#92511c;--story-paper:#f6cd9f}
 .story-page[data-story="integration"]{--story-accent:#873864;--story-paper:#f3d0e5}
 .story-page[data-story="agency"]{--story-accent:#3d638e;--story-paper:#cfe3fb}
