@@ -280,10 +280,42 @@ h2,html[lang=vi] h2{font-size:clamp(2.2rem,5.7vw,5.25rem);line-height:1.12}
 .logo-fallback{color:#775718}
 .story-page[data-story="asset"]{--story-accent:#775718;--story-paper:#f2ecdc}
 @media (hover:hover) and (pointer:fine){
- body{cursor:url("volleyball.svg") 14 14, auto}
+ body{cursor:auto}
  a,button,summary,[role="button"],label[for]{cursor:pointer}
  input,textarea,[contenteditable="true"],select{cursor:auto}
  input:not([type]),input[type="text"],input[type="email"],input[type="search"],textarea,[contenteditable="true"],p,.story-chapter li,.story-limit{cursor:text}
 }
 @media(forced-colors:active){body{cursor:auto}.art-sun.volleyball-art{forced-color-adjust:none}}
 @media(prefers-reduced-motion:reduce){.art-sun.volleyball-art{animation:none}}
+
+/* V12: project identity and visible, accessible volleyball rotation. */
+.project-title-row{display:flex;align-items:center;gap:12px;min-width:0}
+.project-title-row h3{min-width:0;line-height:1.2}
+.project-mark{display:grid;place-items:center;position:relative;width:46px;height:46px;flex:0 0 46px;border-radius:13px;overflow:hidden;border:1px solid #26232118;color:#775718;background:#f2ecdc}
+.project-mark svg{width:26px;height:26px}
+.mark-property{background:#fff5e5;color:#92511c}
+.mark-unlock{background:#f9e6f1;color:#873864}
+.mark-agency{background:#e8f2fd;color:#3d638e}
+.mark-ferry{background:#e4f3ea;color:#245c47}
+.project-logo-image{position:absolute;inset:0;width:100%;height:100%;padding:6px;object-fit:contain;background:#fff;opacity:0}
+.project-logo-image.loaded{opacity:1}
+.art-sun.volleyball-art{z-index:4;right:0;top:0;width:32%;aspect-ratio:1;background:none;animation:none;filter:drop-shadow(0 5px 9px #24232130);pointer-events:none}
+.hero-ball-spin{width:100%;height:100%;background:url("volleyball.svg?v=12") center/contain no-repeat;transform-origin:50% 50%;animation:volleyball-spin 3s linear infinite}
+.hero-footer-tools{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.ball-motion-toggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--accent);font-size:.76rem;cursor:pointer}
+.ball-motion-toggle[hidden]{display:none}
+.ball-motion-symbol{font-weight:800;font-size:.9rem}
+.ball-pointer-layer{position:fixed;top:0;left:0;width:28px;height:28px;z-index:2147483647;pointer-events:none;visibility:hidden;contain:layout paint;will-change:transform}
+.ball-pointer-layer>span{display:block;width:100%;height:100%;background:url("volleyball.svg?v=12") center/contain no-repeat;transform-origin:center;animation:volleyball-spin 2s linear infinite}
+@media(hover:hover) and (pointer:fine){
+ html.ball-pointer-active,html.ball-pointer-active body{cursor:none}
+ html.ball-pointer-active .ball-pointer-layer{visibility:visible}
+ html.ball-pointer-active a,html.ball-pointer-active button,html.ball-pointer-active summary,html.ball-pointer-active [role="button"],html.ball-pointer-active label[for]{cursor:pointer}
+}
+html[data-ball-motion="pause"] .hero-ball-spin,html[data-ball-motion="pause"] .ball-pointer-layer>span{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){
+ html[data-ball-motion="play"] .hero-ball-spin{animation:volleyball-spin 3s linear infinite!important}
+ html[data-ball-motion="play"] .ball-pointer-layer>span{animation:volleyball-spin 2s linear infinite!important}
+}
+@media(forced-colors:active){.ball-pointer-layer{display:none!important}html.ball-pointer-active,html.ball-pointer-active body{cursor:auto!important}}
+@media(max-width:680px){.project-mark{width:42px;height:42px;flex-basis:42px}.project-mark svg{width:24px;height:24px}.project-title-row{gap:10px}.hero-footer-tools{gap:10px}.art-sun.volleyball-art{width:30%}}
