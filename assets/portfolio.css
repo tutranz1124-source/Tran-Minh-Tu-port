@@ -19,7 +19,7 @@ section{padding:clamp(65px,10vw,120px) 0;border-bottom:1px solid var(--line)}.ey
 
 
 /* V6: small brand marks and structured case studies. */
-.entry-heading{display:flex;align-items:center;gap:14px;min-width:0}.entry-heading h3{min-width:0;overflow-wrap:anywhere}.org-logo{position:relative;width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;border-radius:15px;background:#fff;border:1px solid #e5e2e9;overflow:hidden;color:#5043c5;text-decoration:none;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}.org-logo:hover{transform:translateY(-3px);box-shadow:0 5px 14px #28204418}.org-logo img{position:absolute;width:100%;height:100%;object-fit:contain;padding:9px;opacity:0;background:white}.org-logo img.loaded{opacity:1}.logo-fallback{font-size:.74rem;font-weight:800;letter-spacing:-.03em}.org-logo-wide{width:94px;flex-basis:94px}.org-logo-wide img{padding:7px}
+.entry-heading{display:flex;align-items:center;gap:14px;min-width:0}.entry-heading h3{min-width:0;overflow-wrap:anywhere}.org-logo{position:relative;width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;border-radius:15px;background:#fff;border:1px solid #e5e2e9;overflow:hidden;color:#5043c5;text-decoration:none;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}.org-logo:hover{transform:translateY(-3px);box-shadow:0 5px 14px #28204418}.org-logo img{position:absolute;width:100%;height:100%;object-fit:contain;padding:9px;opacity:0;background:white}.org-logo img.loaded{opacity:1}.logo-fallback{font-size:.74rem;font-weight:800;letter-spacing:-.03em}
 /* Dedicated bilingual case stories */
 .story-page{--story-accent:#5043c5;--story-paper:#eae6ff}
 .story-page[data-story="property"]{--story-accent:#92511c;--story-paper:#f6cd9f}
@@ -155,7 +155,7 @@ h2,html[lang=vi] h2{font-size:clamp(2.2rem,5.7vw,5.25rem);line-height:1.12}
 .entry{grid-template-columns:minmax(115px,1fr) minmax(0,3fr)}
 .entry-heading{align-items:center}
 .entry-heading h3{line-height:1.25}
-.org-logo,.org-logo-wide{min-height:48px}
+
 .story-cover h1,html[lang=vi] .story-cover h1{font-size:clamp(2.1rem,5.6vw,5.2rem);line-height:1.13}
 .story-cover .story-lead{line-height:1.65}
 .story-cover .story-scope{line-height:1.6}
@@ -210,7 +210,7 @@ h2,html[lang=vi] h2{font-size:clamp(2.2rem,5.7vw,5.25rem);line-height:1.12}
   .project-visual{min-height:200px}
   .entry{grid-template-columns:minmax(0,1fr);gap:8px}
   .entry-heading{gap:10px}
-  .org-logo-wide{width:74px;flex-basis:74px}
+  
   .story-cover{padding:clamp(20px,5vw,32px);border-radius:24px}
   .story-bottom .btn{flex:1 1 100%;max-width:100%}
   .story-bottom .btn.primary{max-width:100%}
@@ -322,7 +322,7 @@ h2,html[lang=vi] h2{font-size:clamp(2.2rem,5.7vw,5.25rem);line-height:1.12}
 /* V14: actual client branding and accessible public CV downloads. */
 .project-mark.dong-hoa-mark,.org-logo.dong-hoa-mark{background:#101318;border-color:#31343b;color:#fff;overflow:hidden}
 
-.org-logo.dong-hoa-mark{width:76px;flex-basis:76px;height:60px}
+
 .dong-hoa-mark img,.org-logo.dong-hoa-mark img{display:block;position:static;width:100%;height:100%;object-fit:contain;padding:6px;opacity:1;background:transparent}
 .cv-hero-link{color:var(--accent);border-color:var(--accent)}
 .cv-section .eyebrow{margin-bottom:10px}
@@ -341,7 +341,7 @@ h2,html[lang=vi] h2{font-size:clamp(2.2rem,5.7vw,5.25rem);line-height:1.12}
 .cv-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
 .cv-actions .btn{flex:1 1 120px;justify-content:space-between;min-height:44px}
 @media(max-width:1100px){.home-nav:not(.nav-enhanced){flex-wrap:wrap}}
-@media(max-width:680px){.cv-grid,.cv-section-intro{grid-template-columns:minmax(0,1fr)}.cv-section-intro{gap:10px}.cv-document{padding:16px;border-radius:18px}.org-logo.dong-hoa-mark{width:66px;flex-basis:66px;height:52px}}
+@media(max-width:680px){.cv-grid,.cv-section-intro{grid-template-columns:minmax(0,1fr)}.cv-section-intro{gap:10px}.cv-document{padding:16px;border-radius:18px}}
 @media(max-width:340px){.cv-actions .btn{flex-basis:100%}.cv-format{display:none}}
 
 /* V16 — warm editorial / sports-print direction, no starbursts or token-like ornament. */
@@ -712,3 +712,12 @@ html[lang="vi"] #about h2 em{font-family:var(--body);font-style:normal;font-weig
 .project-mark svg{width:26px;height:26px;flex-shrink:0}
 .project-mark img{box-sizing:border-box;object-fit:contain;padding:6px}
 @media(max-width:680px){.project-mark svg{width:24px;height:24px}}
+
+/* V26: uniform experience and education logo tiles. */
+.org-logo{width:52px;height:52px;min-width:52px;min-height:52px;flex:0 0 52px;border-radius:12px;aspect-ratio:1}
+.org-logo img{inset:0;object-fit:contain;padding:6px}
+.org-logo .logo-fallback{font-size:.72rem}
+.org-logo-static{color:var(--copy-emphasis);background:var(--accent-soft);border-color:var(--line);transition:none}
+.org-logo-static:hover{transform:none;box-shadow:none}
+.org-logo-static svg{width:26px;height:26px}
+@media(max-width:680px){.org-logo{width:44px;height:44px;min-width:44px;min-height:44px;flex-basis:44px}.org-logo-static svg{width:24px;height:24px}}
