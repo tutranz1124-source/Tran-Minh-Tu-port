@@ -254,3 +254,35 @@ h2,html[lang=vi] h2{font-size:clamp(2.2rem,5.7vw,5.25rem);line-height:1.12}
 @media(max-width:680px){.grid,.project-grid{gap:16px}.entry{gap:8px}.contact{padding:24px}.contact .actions .btn{width:100%}}
 @media(max-width:360px){.home-nav .brand{font-size:1.42rem}.home-nav.nav-enhanced{gap:2px}.home-nav .nav-tools{gap:2px}.home-nav .language-switch{gap:0;padding:1px}.hero-footer{align-items:flex-start}.hero-footer a{display:inline-flex;align-items:center;min-height:44px}.art-card{border-radius:18px}}
 @media(min-width:1051px) and (max-height:480px){.story-index{position:static;max-height:none;overflow:visible}}
+
+/* V11 — restrained volleyball / warm gold studio accents. */
+:root{
+ --bg:#f8f7f2;--text:#272725;--muted:#625e56;--line:#e0dcd1;
+ --accent:#775718;--accent-soft:#f2ecdc;--ink:#fffdf5;--nav:#fffffff0;
+ --team-charcoal:#292927;--team-gold:#e5c16d;--team-ivory:#fffdf5;
+}
+:root[data-theme="dark"]{
+ --bg:#1d1d1b;--surface:#282825;--text:#f6f3ea;--muted:#c7c2b7;--line:#49463e;
+ --accent:#efd18a;--accent-soft:#393327;--ink:#24211a;--nav:#282825ed;
+}
+.hero-stage:before{background:var(--team-gold)}
+.hero-highlight{background:linear-gradient(transparent 77%,#dfba6070 77%,#dfba6070 95%,transparent 95%)}
+.art-grid{background-image:radial-gradient(#8f784d66 1.2px,transparent 1.2px)}
+.card-front{background:var(--team-charcoal);color:var(--team-ivory);box-shadow:0 14px 36px #24232130}
+.card-back{background:#c9ab6d}
+.art-card svg{filter:drop-shadow(0 5px 0 #14141255)}
+.art-sun.volleyball-art{background:transparent url("volleyball.svg") center/contain no-repeat;width:40%;right:0;top:0;border-radius:50%;filter:drop-shadow(0 8px 10px #24232119);animation:float 3.8s ease-in-out 1}
+.art-sticker{background:#fff9e9;color:#332e25;box-shadow:0 5px 14px #24232123}
+.art-sticker b{color:#775718}
+.band-track b{color:#d9b45e}
+:root[data-theme="dark"] .band-track b{color:#795819}
+.logo-fallback{color:#775718}
+.story-page[data-story="asset"]{--story-accent:#775718;--story-paper:#f2ecdc}
+@media (hover:hover) and (pointer:fine){
+ body{cursor:url("volleyball.svg") 14 14, auto}
+ a,button,summary,[role="button"],label[for]{cursor:pointer}
+ input,textarea,[contenteditable="true"],select{cursor:auto}
+ input:not([type]),input[type="text"],input[type="email"],input[type="search"],textarea,[contenteditable="true"],p,.story-chapter li,.story-limit{cursor:text}
+}
+@media(forced-colors:active){body{cursor:auto}.art-sun.volleyball-art{forced-color-adjust:none}}
+@media(prefers-reduced-motion:reduce){.art-sun.volleyball-art{animation:none}}
