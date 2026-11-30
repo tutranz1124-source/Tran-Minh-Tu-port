@@ -271,7 +271,7 @@ h2,html[lang=vi] h2{font-size:clamp(2.2rem,5.7vw,5.25rem);line-height:1.12}
 .card-front{background:var(--team-charcoal);color:var(--team-ivory);box-shadow:0 14px 36px #24232130}
 .card-back{background:#c9ab6d}
 .art-card svg{filter:drop-shadow(0 5px 0 #14141255)}
-.art-sun.volleyball-art{background:transparent url("volleyball.svg?v=16") center/contain no-repeat;width:40%;right:0;top:0;border-radius:50%;filter:drop-shadow(0 8px 10px #24232119);transform-origin:center;animation:volleyball-spin 12s linear infinite}
+.art-sun.volleyball-art{background:transparent url("volleyball.svg?v=17") center/contain no-repeat;width:40%;right:0;top:0;border-radius:50%;filter:drop-shadow(0 8px 10px #24232119);transform-origin:center;animation:volleyball-spin 12s linear infinite}
 @keyframes volleyball-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 .art-sticker{background:#fff9e9;color:#332e25;box-shadow:0 5px 14px #24232123}
 .art-sticker b{color:#775718}
@@ -300,13 +300,13 @@ h2,html[lang=vi] h2{font-size:clamp(2.2rem,5.7vw,5.25rem);line-height:1.12}
 .project-logo-image{position:absolute;inset:0;width:100%;height:100%;padding:6px;object-fit:contain;background:#fff;opacity:0}
 .project-logo-image.loaded{opacity:1}
 .art-sun.volleyball-art{z-index:4;right:0;top:0;width:32%;aspect-ratio:1;background:none;animation:none;filter:drop-shadow(0 5px 9px #24232130);pointer-events:none}
-.hero-ball-spin{width:100%;height:100%;background:url("volleyball.svg?v=16") center/contain no-repeat;transform-origin:50% 50%;animation:volleyball-spin 3s linear infinite}
+.hero-ball-spin{width:100%;height:100%;background:url("volleyball.svg?v=17") center/contain no-repeat;transform-origin:50% 50%;animation:volleyball-spin 3s linear infinite}
 .hero-footer-tools{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .ball-motion-toggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--accent);font-size:.76rem;cursor:pointer}
 .ball-motion-toggle[hidden]{display:none}
 .ball-motion-symbol{font-weight:800;font-size:.9rem}
 .ball-pointer-layer{position:fixed;top:0;left:0;width:28px;height:28px;z-index:2147483647;pointer-events:none;visibility:hidden;contain:layout paint;will-change:transform}
-.ball-pointer-layer>span{display:block;width:100%;height:100%;background:url("volleyball.svg?v=16") center/contain no-repeat;transform-origin:center;animation:volleyball-spin 2s linear infinite}
+.ball-pointer-layer>span{display:block;width:100%;height:100%;background:url("volleyball.svg?v=17") center/contain no-repeat;transform-origin:center;animation:volleyball-spin 2s linear infinite}
 @media(hover:hover) and (pointer:fine){
  html.ball-pointer-active,html.ball-pointer-active body{cursor:none}
  html.ball-pointer-active .ball-pointer-layer{visibility:visible}
@@ -383,8 +383,8 @@ h1,h2,h3{letter-spacing:-.035em}
 @keyframes paper-tag-in{from{opacity:0;transform:rotate(0) translateY(6px)}to{opacity:1;transform:rotate(-4deg)}}
 .art-sun.volleyball-art{width:32%;right:1%;top:1%;background:none;animation:none;filter:drop-shadow(0 6px 10px #292b2229)}
 /* Explicit inset makes the spinning child fill its aspect-ratio parent on all supported layouts. */
-.hero-ball-spin{position:absolute;inset:0;width:auto;height:auto;background:url("volleyball.svg?v=16") center/contain no-repeat;transform-origin:50% 50%;animation:volleyball-spin 3s linear infinite}
-.ball-pointer-layer>span{background-image:url("volleyball.svg?v=16")}
+.hero-ball-spin{position:absolute;inset:0;width:auto;height:auto;background:url("volleyball.svg?v=17") center/contain no-repeat;transform-origin:50% 50%;animation:volleyball-spin 3s linear infinite}
+.ball-pointer-layer>span{background-image:url("volleyball.svg?v=17")}
 .typeband{background:transparent;color:var(--muted);border-block:1px solid var(--line);padding:12px 0}
 .band-track{animation:none}
 .band-track>span{font-family:var(--body);font-weight:500;font-size:clamp(.88rem,2.1vw,1.3rem);letter-spacing:.015em}
@@ -419,3 +419,68 @@ h1,h2,h3{letter-spacing:-.035em}
 }
 @media(hover:none),(pointer:coarse){.art-object:hover .card-front{transform:rotate(3deg)}}
 @media(prefers-reduced-motion:reduce){.card-front,.art-sticker{animation:none!important}.hero-ball-spin{animation:none!important}html[data-ball-motion="play"] .hero-ball-spin{animation:volleyball-spin 3s linear infinite!important}}
+
+/* V17 — Fukurodani-inspired monochrome: black/white surfaces, gold only for details.
+   --accent remains a readable neutral action color. Brand gold is a separate token. */
+:root{
+ --bg:#f7f7f7;--surface:#ffffff;--text:#202020;--muted:#626262;--line:#e0e0e0;
+ --accent:#252525;--accent-soft:#eeeeee;--ink:#ffffff;--nav:#fffffff5;
+ --team-charcoal:#202020;--team-ivory:#ffffff;--team-gold:#b99745;
+ --gold:#b99745;--gold-text:#80611e;--gold-highlight:#c6a35465;
+ --paper:#ffffff;--paper-ink:#353535;--paper-edge:#dedede;
+}
+:root[data-theme="dark"]{
+ --bg:#151515;--surface:#202020;--text:#f4f4f4;--muted:#bdbdbd;--line:#414141;
+ --accent:#eaeaea;--accent-soft:#2d2d2d;--ink:#202020;--nav:#202020f5;
+ --gold:#d5b76c;--gold-text:#e4ca85;--gold-highlight:#d5b76c55;
+}
+nav .brand span,.name span{color:var(--gold-text)}
+.progress{background:var(--gold)}
+.hero-stage{background:var(--surface);border-color:var(--line);box-shadow:0 12px 40px #00000008}
+.hero-stage:before{content:none}
+.hero-highlight{color:var(--text);background:linear-gradient(transparent 86%,var(--gold-highlight) 86%,var(--gold-highlight) 95%,transparent 95%)}
+.btn.primary{background:#202020;border-color:#202020;color:#fff}
+:root[data-theme="dark"] .btn.primary{background:#f4f4f4;border-color:#f4f4f4;color:#202020}
+.cv-hero-link{border-color:var(--line);color:var(--text)}
+.cv-hero-link:hover,.story-link:hover{border-color:var(--gold)}
+.story-link{border:1px solid transparent}
+.art-grid{background:#e6e6e6;opacity:.8}
+:root[data-theme="dark"] .art-grid{background:#424242;opacity:.5}
+.card-back{background:#252525;border-color:#252525}
+:root[data-theme="dark"] .card-back{background:#555;border-color:#555}
+.card-front{background:var(--paper);border-color:var(--paper-edge);color:var(--paper-ink);box-shadow:0 9px 28px #00000019}
+.art-sticker{background:#fff;color:#353535;border:1px solid #ddd;border-top:2px solid var(--gold);box-shadow:0 4px 13px #00000016}
+.art-sticker b{color:#353535}
+.art-sun.volleyball-art{filter:drop-shadow(0 5px 7px #00000030)}
+/* Photo has transparency outside the ball. Only its transform is animated. */
+.hero-ball-spin{background-image:url("volleyball.svg?v=17");animation:volleyball-spin 3s linear infinite}
+.ball-pointer-layer>span{background-image:url("volleyball.svg?v=17")}
+.band-track b,:root[data-theme="dark"] .band-track b{color:var(--gold-text)}
+.eyebrow{color:var(--muted)}
+.workflow{background:#eeeeee;color:#303030;border-color:#dfdfdf}
+.step{background:#fff;color:#303030}
+.step span{color:#666}
+.step>span[data-copy]{color:#303030}
+.property-art,.integration-art,.agency-art,.prototype-art{background:#eaeaea;color:#303030}
+.property-outline i{border-color:#797979;background:repeating-linear-gradient(0deg,transparent 0 12px,#79797933 12px 13px)}
+.network b{background:#fff;color:#303030}
+.network i{background:#888}
+.agency-art .agency-window{background:#fff;color:#303030;box-shadow:7px 8px 0 #b8b8b8}
+.agency-bars i{background:#6d6d6d}
+.agency-bars i:nth-child(4){background:#b99745}
+.ticket{background:#fff;color:#303030;box-shadow:8px 10px 0 #b7b7b7}
+.barcode{background:repeating-linear-gradient(90deg,#303030 0 2px,transparent 2px 5px,#303030 5px 6px,transparent 6px 11px)}
+.project-mark:not(.dong-hoa-mark){background:#efefef;color:#383838;border-color:#dedede}
+.logo-fallback{color:#383838}
+.build-note{background:var(--accent-soft)}
+.story-page[data-story]{--story-paper:#efefef;--story-accent:#343434}
+.story-cover{background:var(--story-paper);color:#202020;border-color:#ddd}
+.story-cover h1,.story-cover .story-project-name,.story-cover .chip{color:#202020}
+.story-cover .story-lead,.story-cover .story-scope{color:#505050}
+.story-cover .eyebrow,.story-cover .story-kicker{color:#686868}
+.story-cover .chip{background:#fff}
+:root[data-theme="dark"] .story-page[data-story]{--story-paper:#262626;--story-accent:#e5e5e5}
+:root[data-theme="dark"] .story-cover{background:#262626;color:#f4f4f4;border-color:#424242}
+:root[data-theme="dark"] .story-cover h1,:root[data-theme="dark"] .story-cover .story-project-name{color:#f4f4f4}
+:root[data-theme="dark"] .story-cover .story-lead,:root[data-theme="dark"] .story-cover .story-scope,:root[data-theme="dark"] .story-cover .story-kicker{color:#c7c7c7}
+:root[data-theme="dark"] .story-cover .chip{background:#383838;color:#ededed}
