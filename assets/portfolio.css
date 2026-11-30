@@ -291,7 +291,7 @@ h2,html[lang=vi] h2{font-size:clamp(2.2rem,5.7vw,5.25rem);line-height:1.12}
 /* V12: project identity and visible, accessible volleyball rotation. */
 .project-title-row{display:flex;align-items:center;gap:12px;min-width:0}
 .project-title-row h3{min-width:0;line-height:1.2}
-.project-mark{display:grid;place-items:center;position:relative;width:46px;height:46px;flex:0 0 46px;border-radius:13px;overflow:hidden;border:1px solid #26232118;color:#775718;background:#f2ecdc}
+.project-mark{display:grid;place-items:center;position:relative;width:52px;height:52px;flex:0 0 52px;border-radius:12px;overflow:hidden;border:1px solid #26232118;color:#775718;background:#f2ecdc}
 .project-mark svg{width:26px;height:26px}
 .mark-property{background:#fff5e5;color:#92511c}
 .mark-unlock{background:#f9e6f1;color:#873864}
@@ -317,11 +317,11 @@ h2,html[lang=vi] h2{font-size:clamp(2.2rem,5.7vw,5.25rem);line-height:1.12}
  
 }
 @media(forced-colors:active){.ball-pointer-layer{display:none!important}html.ball-pointer-active,html.ball-pointer-active body{cursor:auto!important}}
-@media(max-width:680px){.project-mark{width:42px;height:42px;flex-basis:42px}.project-mark svg{width:24px;height:24px}.project-title-row{gap:10px}.art-sun.volleyball-art{width:30%}}
+@media(max-width:680px){.project-mark{width:44px;height:44px;flex-basis:44px}.project-mark svg{width:24px;height:24px}.project-title-row{gap:10px}.art-sun.volleyball-art{width:30%}}
 
 /* V14: actual client branding and accessible public CV downloads. */
 .project-mark.dong-hoa-mark,.org-logo.dong-hoa-mark{background:#101318;border-color:#31343b;color:#fff;overflow:hidden}
-.project-mark.dong-hoa-mark{width:65px;flex-basis:65px;height:52px}
+
 .org-logo.dong-hoa-mark{width:76px;flex-basis:76px;height:60px}
 .dong-hoa-mark img,.org-logo.dong-hoa-mark img{display:block;position:static;width:100%;height:100%;object-fit:contain;padding:6px;opacity:1;background:transparent}
 .cv-hero-link{color:var(--accent);border-color:var(--accent)}
@@ -341,7 +341,7 @@ h2,html[lang=vi] h2{font-size:clamp(2.2rem,5.7vw,5.25rem);line-height:1.12}
 .cv-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
 .cv-actions .btn{flex:1 1 120px;justify-content:space-between;min-height:44px}
 @media(max-width:1100px){.home-nav:not(.nav-enhanced){flex-wrap:wrap}}
-@media(max-width:680px){.cv-grid,.cv-section-intro{grid-template-columns:minmax(0,1fr)}.cv-section-intro{gap:10px}.cv-document{padding:16px;border-radius:18px}.project-mark.dong-hoa-mark{width:55px;flex-basis:55px;height:44px}.org-logo.dong-hoa-mark{width:66px;flex-basis:66px;height:52px}}
+@media(max-width:680px){.cv-grid,.cv-section-intro{grid-template-columns:minmax(0,1fr)}.cv-section-intro{gap:10px}.cv-document{padding:16px;border-radius:18px}.org-logo.dong-hoa-mark{width:66px;flex-basis:66px;height:52px}}
 @media(max-width:340px){.cv-actions .btn{flex-basis:100%}.cv-format{display:none}}
 
 /* V16 — warm editorial / sports-print direction, no starbursts or token-like ornament. */
@@ -706,3 +706,9 @@ html[lang="vi"] #about h2 em{font-family:var(--body);font-style:normal;font-weig
 /* V22: clean hero, with automatic ball rotation and OS motion preference. */
 .hero{padding-bottom:clamp(20px,3vw,40px)}
 @media(prefers-reduced-motion:reduce){.hero-ball-spin,.ball-pointer-layer>span{animation:none!important}}
+
+/* V25: uniform project logo tiles; original image proportions retained. */
+.project-mark{flex-shrink:0;min-width:0;aspect-ratio:1}
+.project-mark svg{width:26px;height:26px;flex-shrink:0}
+.project-mark img{box-sizing:border-box;object-fit:contain;padding:6px}
+@media(max-width:680px){.project-mark svg{width:24px;height:24px}}
