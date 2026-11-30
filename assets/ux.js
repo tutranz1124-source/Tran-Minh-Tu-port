@@ -72,12 +72,8 @@
 (function(){
  'use strict';
  const root=document.documentElement;
- const toggle=document.getElementById('ball-motion-toggle');
- const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const fine=matchMedia('(hover: hover) and (pointer: fine)');
  const forced=matchMedia('(forced-colors: active)');
- let preference=null;
- try{const saved=localStorage.getItem('portfolio-ball-motion');if(saved==='play'||saved==='pause')preference=saved;}catch(e){}
  const layer=document.createElement('div');layer.className='ball-pointer-layer';layer.setAttribute('aria-hidden','true');layer.innerHTML='<span></span>';
  document.body.appendChild(layer);
  let last=null,frame=0,assetReady=false;
@@ -85,16 +81,6 @@
  asset.onload=()=>{assetReady=true;queue();};
  asset.onerror=()=>{assetReady=false;hide();};
  asset.src=new URL('volleyball.svg?v=20',document.currentScript.src).href;
- function motion(){
-  const state=preference||(reduced.matches?'pause':'play');
-  if(preference)root.dataset.ballMotion=state;else delete root.dataset.ballMotion;
-  if(toggle){
-   const vi=root.lang==='vi',playing=state==='play';
-   toggle.querySelector('.ball-motion-symbol').textContent=playing?'Ⅱ':'▶';
-   toggle.querySelector('.ball-motion-label').textContent=vi?(playing?'Dừng bóng ở hero':'Xoay bóng ở hero'):(playing?'Pause hero ball':'Spin hero ball');
-   toggle.hidden=false;
-  }
- }
  function hide(){root.classList.remove('ball-pointer-active');}
  function render(){
   frame=0;
@@ -120,21 +106,9 @@
  addEventListener('scroll',queue,{passive:true});
  document.addEventListener('visibilitychange',()=>{if(document.hidden){last=null;hide();}else queue();});
  function watch(query,fn){if(query.addEventListener)query.addEventListener('change',fn);else query.addListener(fn);}
- watch(fine,queue);watch(forced,queue);watch(reduced,motion);
- if(toggle)toggle.addEventListener('click',()=>{
-  const playing=(preference||(reduced.matches?'pause':'play'))==='play';
-  preference=playing?'pause':'play';
-  try{localStorage.setItem('portfolio-ball-motion',preference);}catch(e){}
-  motion();
- });
- if('MutationObserver' in window)new MutationObserver(motion).observe(root,{attributes:true,attributeFilter:['lang']});
- addEventListener('pageshow',()=>{
-  try{const saved=localStorage.getItem('portfolio-ball-motion');preference=saved==='play'||saved==='pause'?saved:null;}catch(e){}
-  motion();
- });
+ watch(fine,queue);watch(forced,queue);
  document.querySelectorAll('.project-logo-image').forEach(img=>{
   const show=()=>{if(img.naturalWidth>=24)img.classList.add('loaded');};
   img.addEventListener('load',show);img.addEventListener('error',()=>img.classList.remove('loaded'));if(img.complete)show();
  });
- motion();
 })();
