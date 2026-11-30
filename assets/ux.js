@@ -84,7 +84,7 @@
  const asset=new Image();
  asset.onload=()=>{assetReady=true;queue();};
  asset.onerror=()=>{assetReady=false;hide();};
- asset.src=new URL('volleyball.svg?v=17',document.currentScript.src).href;
+ asset.src=new URL('volleyball.svg?v=20',document.currentScript.src).href;
  function motion(){
   const state=preference||(reduced.matches?'pause':'play');
   if(preference)root.dataset.ballMotion=state;else delete root.dataset.ballMotion;
