@@ -619,8 +619,9 @@ html[lang="vi"] #projects h2 em,html[lang="vi"] #experience h2 em,html[lang="vi"
 #projects .featured .chip{background:var(--surface);color:var(--project-ink)}
 #projects .featured .story-link{background:var(--surface);color:var(--project-ink);border-color:var(--project-edge)}
 #projects .featured .workflow{background:var(--surface);border-color:var(--project-edge)}
-#projects .project-grid>.panel:not(.featured){grid-column:span 5;border-radius:18px}
-#projects .project-grid>[data-project="property"],#projects .project-grid>[data-project="ferry"]{grid-column:span 7}
+#projects .project-grid>.panel:not(.featured){border-radius:18px}
+#projects .project-grid>.panel[data-project="property"],#projects .project-grid>.panel[data-project="agency"]{grid-column:2/span 5}
+#projects .project-grid>.panel[data-project="integration"],#projects .project-grid>.panel[data-project="ferry"]{grid-column:7/span 5}
 #projects .project-grid>.panel:not(.featured)>.project-visual{aspect-ratio:1.65;border-radius:12px}
 #projects .project-grid>.panel:not(.featured) h3{color:var(--project-ink);font-size:clamp(1.4rem,2.5vw,2.1rem)}
 #projects .project-grid>.panel:not(.featured) .story-link{border-radius:9px}
@@ -676,8 +677,8 @@ html[lang="vi"] #about h2 em{font-family:var(--body);font-style:normal;font-weig
  .experience-layout,.skills-layout{grid-template-columns:minmax(0,1fr);gap:8px}
  .experience-layout .section-heading h2,.skills-layout .section-heading h2{margin-bottom:20px}
  .experience-timeline .entry{grid-template-columns:minmax(130px,.65fr) minmax(0,2fr)}
- #projects .project-grid>.panel:not(.featured){grid-column:span 6}
- #projects .project-grid>[data-project="property"],#projects .project-grid>[data-project="ferry"]{grid-column:span 6}
+ #projects .project-grid>.panel[data-project="property"],#projects .project-grid>.panel[data-project="agency"]{grid-column:1/span 6}
+ #projects .project-grid>.panel[data-project="integration"],#projects .project-grid>.panel[data-project="ferry"]{grid-column:7/span 6}
 }
 @media(max-width:850px){
  .hero-stage{grid-template-columns:minmax(0,1fr) minmax(0,.75fr);gap:18px;padding:26px}
@@ -689,7 +690,7 @@ html[lang="vi"] #about h2 em{font-family:var(--body);font-style:normal;font-weig
  .hero-stage{grid-template-columns:minmax(0,1fr);padding:clamp(18px,5vw,26px)}
  .hero-stage .name{font-size:clamp(2.6rem,10vw,4.8rem)}
  #projects .project-grid{grid-template-columns:minmax(0,1fr);gap:16px}
- #projects .project-grid>.panel:not(.featured),#projects .project-grid>.featured{grid-column:auto}
+ #projects .project-grid>.panel[data-project]{grid-column:1/-1}
  #projects .project-grid>.panel:not(.featured)>.project-visual{min-height:200px}
  .experience-timeline{padding-left:16px}
  .experience-timeline .entry{grid-template-columns:minmax(0,1fr);gap:8px}
