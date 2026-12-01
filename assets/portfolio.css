@@ -732,3 +732,13 @@ html[lang="vi"] #about h2 em{font-family:var(--body);font-style:normal;font-weig
 .story-quick .story-points li+li{margin-top:7px}
 #projects .featured .project-evidence+p{font-size:.8rem;line-height:1.5;margin:6px 0 12px}
 @media(max-width:520px){.project-evidence .btn,.story-meta .btn{flex:1 1 100%;justify-content:center}.story-quick{padding:13px}}
+/* V28 — technical experience: more reading space without duplicating project stories. */
+.experience-points{margin:12px 0 0;padding-inline-start:19px;display:grid;gap:8px;color:var(--muted);font-size:.91rem;line-height:1.65}
+.experience-points li::marker{color:var(--gold)}
+.experience-links{display:flex;flex-wrap:wrap;gap:7px 14px;margin-top:14px}
+.experience-links a{font-size:.8rem;font-weight:700;color:var(--copy-emphasis,var(--text));text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+.experience-links a:hover{text-decoration-thickness:2px}
+@media(min-width:1051px){
+ .experience-layout{grid-template-columns:minmax(0,.48fr) minmax(0,1.52fr);gap:clamp(26px,4vw,58px)}
+ .experience-timeline .entry{grid-template-columns:minmax(100px,.45fr) minmax(0,2fr)}
+}
