@@ -721,3 +721,14 @@ html[lang="vi"] #about h2 em{font-family:var(--body);font-style:normal;font-weig
 .org-logo-static:hover{transform:none;box-shadow:none}
 .org-logo-static svg{width:26px;height:26px}
 @media(max-width:680px){.org-logo{width:44px;height:44px;min-width:44px;min-height:44px;flex-basis:44px}.org-logo-static svg{width:24px;height:24px}}
+
+/* Evidence-first portfolio: reuse project palette, preserve existing story layout. */
+.project-evidence,.story-meta{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:16px 0 10px}
+.project-evidence .btn,.story-meta .btn{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.project-evidence .btn.primary,.story-meta .btn.primary{background:var(--gold-solid);color:var(--gold-on);border-color:var(--gold-solid)}
+.story-quick{margin:20px 0 4px;padding:clamp(14px,2vw,22px);border:1px solid var(--project-edge,var(--line));border-radius:13px;background:var(--surface);color:var(--text)}
+.story-quick h2{font-size:1.25rem;line-height:1.3;margin:0 0 8px;color:var(--text)}
+.story-quick .story-points{margin:0;padding-inline-start:20px;font-size:.9rem;line-height:1.65;color:var(--text)}
+.story-quick .story-points li+li{margin-top:7px}
+#projects .featured .project-evidence+p{font-size:.8rem;line-height:1.5;margin:6px 0 12px}
+@media(max-width:520px){.project-evidence .btn,.story-meta .btn{flex:1 1 100%;justify-content:center}.story-quick{padding:13px}}
