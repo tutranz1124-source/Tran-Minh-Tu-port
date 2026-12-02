@@ -742,3 +742,10 @@ html[lang="vi"] #about h2 em{font-family:var(--body);font-style:normal;font-weig
  .experience-layout{grid-template-columns:minmax(0,.48fr) minmax(0,1.52fr);gap:clamp(26px,4vw,58px)}
  .experience-timeline .entry{grid-template-columns:minmax(100px,.45fr) minmax(0,2fr)}
 }
+
+/* V29: experience discovery — keep an undated initiative distinct from employment dates. */
+.experience-timeline .experience-initiative-label{font-size:.77rem;font-weight:600;line-height:1.55;color:var(--copy-emphasis,var(--muted));padding-top:6px}
+.experience-timeline .entry>div:last-child{min-width:0}
+.experience-points li{overflow-wrap:anywhere}
+.experience-links a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+@media(max-width:680px){.experience-timeline .experience-initiative-label{padding-top:0}}
