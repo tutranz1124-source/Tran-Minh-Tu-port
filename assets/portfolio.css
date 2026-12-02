@@ -749,3 +749,23 @@ html[lang="vi"] #about h2 em{font-family:var(--body);font-style:normal;font-weig
 .experience-points li{overflow-wrap:anywhere}
 .experience-links a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 @media(max-width:680px){.experience-timeline .experience-initiative-label{padding-top:0}}
+
+/* V30 — decorative graphic divider and direct contact links. */
+.typeband.graphic-band{display:flex;align-items:center;justify-content:center;padding:0;min-height:68px;background:#202020;color:#edbe50;overflow:hidden}
+:root[data-theme="dark"] .typeband.graphic-band{background:#292929}
+.graphic-band svg{display:block;flex:0 0 auto;width:100%;min-width:700px;max-width:1180px;height:68px}
+.graphic-band .band-line{stroke:#f0e9d8;opacity:.25}
+.graphic-band .band-mark{stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.graphic-band .band-accent{fill:currentColor;stroke:none}
+.graphic-band .band-light{stroke:#f0e9d8;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#contact .contact-copy{min-width:0}
+.contact-details{display:grid;gap:9px;margin:20px 0}
+#contact .contact-detail{display:flex;align-items:center;gap:12px;min-width:0;padding:12px 14px;border:1px solid #20202029;border-radius:12px;background:#fffdf6;color:#202020;text-decoration:none;transition:background .2s,transform .2s}
+#contact .contact-detail:hover{background:#fff;transform:translateY(-1px)}
+.contact-detail svg{width:21px;height:21px;flex:0 0 21px}
+.contact-detail-text{display:grid;gap:2px;min-width:0;line-height:1.35}
+.contact-detail-label{font-size:.73rem;font-weight:600;color:#62543c}
+.contact-detail-value{font-size:clamp(.85rem,2vw,1rem);font-weight:700;overflow-wrap:anywhere}
+#contact .contact-detail:focus-visible{outline:2px solid #202020;outline-offset:3px}
+@media(max-width:680px){.typeband.graphic-band{min-height:56px}.graphic-band svg{height:56px;min-width:640px}.contact-details{margin:16px 0}.contact-detail{padding:11px 12px}}
+@media(prefers-reduced-motion:reduce){#contact .contact-detail{transition:none;transform:none}}
