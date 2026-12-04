@@ -795,3 +795,30 @@ html[lang="vi"] #about h2 em{font-family:var(--body);font-style:normal;font-weig
  #experience .experience-layout,#skills .skills-layout{gap:18px}
  #skills .grid.skills{grid-template-columns:minmax(0,1fr)}
 }
+
+/* V33: brief, non-blocking activation feedback for links and buttons.
+   Native navigation and keyboard semantics remain unchanged. */
+@media(hover:hover) and (pointer:fine){
+ a[href]:not(.btn):not(.story-link):not(.org-logo):not(.contact-detail):hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+}
+a[href],button:not(:disabled){-webkit-tap-highlight-color:#edbe5040}
+a[href]:not(.btn):not(.story-link):not(.org-logo):not(.contact-detail):is(:active,.is-activated){text-decoration-thickness:2px;text-decoration-color:currentColor;background-color:var(--gold-soft,#edbe5033)}
+:is(.btn,.story-link,.org-logo,.theme,.nav-menu,.language-switch button,.navlinks a,.story-nav>a,.story-index a),#contact .contact-detail{
+ transition:transform 140ms ease-out,box-shadow 140ms ease-out,background-color 140ms ease-out,border-color 140ms ease-out,filter 140ms ease-out
+}
+:is(.btn,.story-link,.org-logo,.theme,.nav-menu,.language-switch button,.navlinks a,.story-nav>a,.story-index a):is(:active,.is-activated),
+#contact .contact-detail:is(:active,.is-activated),#contact .contact .btn:is(:active,.is-activated){
+ transform:translateY(1px) scale(.98);
+ box-shadow:inset 0 0 0 2px var(--gold,#edbe50);
+ filter:brightness(.95)
+}
+/* Keep filled action buttons' original background and readable text. */
+a:is(.btn,.story-link,.org-logo,.contact-detail):is(:active,.is-activated){text-decoration:none}
+#contact .contact .btn.primary:is(:active,.is-activated){background:#202020;color:#fff}
+#contact .contact-detail:is(:active,.is-activated){background:#fff6d9}
+@media(prefers-reduced-motion:reduce){
+ :is(a[href],button):is(:active,.is-activated),#contact .contact-detail:is(:active,.is-activated),#contact .contact .btn:is(:active,.is-activated){transform:none!important;transition:none!important}
+}
+@media(forced-colors:active){
+ :is(a[href],button):is(:active,.is-activated){outline:2px solid Highlight;outline-offset:2px;filter:none}
+}
