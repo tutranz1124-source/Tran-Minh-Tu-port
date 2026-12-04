@@ -781,3 +781,17 @@ html[lang="vi"] #about h2 em{font-family:var(--body);font-style:normal;font-weig
 .skill-evidence-links a{display:inline-flex;align-items:baseline;gap:4px;font-size:.78rem;font-weight:600;line-height:1.5;color:var(--accent);text-underline-offset:3px}
 .skill-evidence-links a:focus-visible{outline-offset:3px}
 @media(max-width:680px){#skills .skills-intro{max-width:100%;margin-top:0;margin-bottom:15px}#skills .grid.skills{gap:0}.skill-evidence{padding-top:12px}}
+/* V32: give long section headings their own full-width row.
+   Never split ordinary heading words to fit a narrow editorial column. */
+#experience .experience-layout,#skills .skills-layout{grid-template-columns:minmax(0,1fr);gap:clamp(22px,3vw,38px)}
+#experience .section-heading,#skills .section-heading{grid-column:1/-1;min-width:0;width:100%}
+#projects h2,#about .section-heading h2,#experience .section-heading h2,#skills .section-heading h2,#contact .section-heading h2,#cv .cv-section-intro h2{overflow-wrap:normal;word-break:normal;hyphens:none;white-space:normal;text-wrap:balance;max-width:100%;font-size:clamp(2rem,4.4vw,4.1rem);line-height:1.16}
+#experience .section-heading h2,#skills .section-heading h2{margin-bottom:0;text-wrap:wrap}
+#skills .skills-intro{max-width:740px;margin-top:12px;margin-bottom:0}
+#experience .experience-timeline,#skills .grid.skills{min-width:0;width:100%}
+@media(min-width:681px){#skills .grid.skills{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,48px)}}
+@media(max-width:680px){
+ #projects h2,#about .section-heading h2,#experience .section-heading h2,#skills .section-heading h2,#contact .section-heading h2,#cv .cv-section-intro h2{font-size:clamp(1.65rem,5.7vw,2.5rem);line-height:1.18;letter-spacing:-.035em}
+ #experience .experience-layout,#skills .skills-layout{gap:18px}
+ #skills .grid.skills{grid-template-columns:minmax(0,1fr)}
+}
