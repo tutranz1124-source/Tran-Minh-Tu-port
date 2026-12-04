@@ -113,24 +113,52 @@
  });
 })();
 
-/* Activation feedback after a quick tap or keyboard click. Never delay navigation. */
+/* Visible activation feedback. Native links and buttons keep their default behavior. */
 (function(){
  'use strict';
- let active=null, timer=0;
- function clear(){
-  if(timer){clearTimeout(timer);timer=0;}
+ let active=null, activeTimer=0, pulse=null, pulseTimer=0, pulseControl=null;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const forced=matchMedia('(forced-colors: active)');
+ function clearActive(){
+  if(activeTimer){clearTimeout(activeTimer);activeTimer=0;}
   if(active){active.classList.remove('is-activated');active=null;}
  }
- document.addEventListener('click',event=>{
-  if(!event.isTrusted||event.button!==0||!(event.target instanceof Element))return;
+ function clearPulse(){
+  if(pulseTimer){clearTimeout(pulseTimer);pulseTimer=0;}
+  if(pulse){pulse.remove();pulse=null;}
+  pulseControl=null;
+ }
+ function clear(){clearActive();clearPulse();}
+ function getControl(event){
+  if(!event.isTrusted||event.button!==0||!(event.target instanceof Element))return null;
   const control=event.target.closest('a[href],button');
-  if(!control||control.matches(':disabled,[aria-disabled="true"]'))return;
-  clear();
-  active=control;
-  active.classList.add('is-activated');
-  timer=setTimeout(clear,180);
+  return control&&!control.matches(':disabled,[aria-disabled="true"]')?control:null;
+ }
+ function showPulse(control,x,y){
+  if(reduced.matches||forced.matches)return;
+  clearPulse();
+  const node=document.createElement('span');
+  node.className='click-pulse';node.setAttribute('aria-hidden','true');
+  node.style.left=x+'px';node.style.top=y+'px';
+  document.body.appendChild(node);pulse=node;pulseControl=control;
+  pulseTimer=setTimeout(clearPulse,480);
+ }
+ // Mouse-down starts feedback before a fast same-tab navigation.
+ document.addEventListener('pointerdown',event=>{
+  const control=getControl(event);
+  if(control&&event.pointerType==='mouse')showPulse(control,event.clientX,event.clientY);
  },{capture:true,passive:true});
- // Do not restore a pressed appearance from the browser's back/forward cache.
+ document.addEventListener('click',event=>{
+  const control=getControl(event);if(!control)return;
+  clearActive();active=control;active.classList.add('is-activated');
+  activeTimer=setTimeout(clearActive,280);
+  if(event.detail===0){
+   const rect=control.getBoundingClientRect();
+   showPulse(control,rect.left+rect.width/2,rect.top+rect.height/2);
+  }else if(pulseControl!==control||!pulse){
+   showPulse(control,event.clientX,event.clientY);
+  }
+ },{capture:true,passive:true});
  addEventListener('pagehide',clear);
  addEventListener('pageshow',clear);
 })();
