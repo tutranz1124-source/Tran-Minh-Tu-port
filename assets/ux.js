@@ -112,3 +112,25 @@
   img.addEventListener('load',show);img.addEventListener('error',()=>img.classList.remove('loaded'));if(img.complete)show();
  });
 })();
+
+/* Activation feedback after a quick tap or keyboard click. Never delay navigation. */
+(function(){
+ 'use strict';
+ let active=null, timer=0;
+ function clear(){
+  if(timer){clearTimeout(timer);timer=0;}
+  if(active){active.classList.remove('is-activated');active=null;}
+ }
+ document.addEventListener('click',event=>{
+  if(!event.isTrusted||event.button!==0||!(event.target instanceof Element))return;
+  const control=event.target.closest('a[href],button');
+  if(!control||control.matches(':disabled,[aria-disabled="true"]'))return;
+  clear();
+  active=control;
+  active.classList.add('is-activated');
+  timer=setTimeout(clear,180);
+ },{capture:true,passive:true});
+ // Do not restore a pressed appearance from the browser's back/forward cache.
+ addEventListener('pagehide',clear);
+ addEventListener('pageshow',clear);
+})();
